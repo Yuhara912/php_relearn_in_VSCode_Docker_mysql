@@ -5,11 +5,8 @@ services:
       context: .
       dockerfile: .devcontainer/Dockerfile
 
-    volumes:
-      - ./src:/var/www/html
-
     ports:
-      - "8082:80"
+      - "127.0.0.1:8085:80"
 
     depends_on:
       - db_php_relearn
