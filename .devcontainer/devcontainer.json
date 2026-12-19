@@ -10,15 +10,20 @@
         "dockerfile": "Dockerfile"
     },
 
-    "workspaceFolder": "/var/www/html",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/var/www/html/${localWorkspaceFolderBasename},type=bind,consistency=cached",
+    "workspaceFolder": "/var/www/html/${localWorkspaceFolderBasename}",
 
     "postCreateCommand": "git config --global init.defaultBranch main",
     // devcontainer.jsonでgitを使用する
+    "features": {
+        "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
+    },
 
     "customizations": {
         "vscode": {
             "extensions": [
-                "bmewburn.vscode-intelephense-client"
+                "bmewburn.vscode-intelephense-client",
+                "ms-azuretools.vscode-docker"
             ]
         }
     }
