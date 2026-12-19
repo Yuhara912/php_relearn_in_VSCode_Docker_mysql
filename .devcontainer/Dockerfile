@@ -13,4 +13,5 @@ RUN sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.l
     && apt-get install -y --no-install-recommends git openssh-client \
     && rm -rf /var/lib/apt/lists/*
 
-WORKDIR /var/www/html
+    
+    WORKDIR /var/www/html
